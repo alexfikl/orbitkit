@@ -6,6 +6,8 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 
+from typing_extensions import override
+
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
 
@@ -41,9 +43,11 @@ class VanDerPol(Model):
         return 1
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("x", "y")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

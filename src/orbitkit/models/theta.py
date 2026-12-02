@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import Any, Final
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -57,9 +58,11 @@ class ThetaModel(Model):
         return 1
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("z_re", "z_im")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

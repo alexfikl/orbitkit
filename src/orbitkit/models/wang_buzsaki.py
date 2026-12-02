@@ -9,6 +9,7 @@ from functools import cached_property
 from typing import Any, Final
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -142,9 +143,11 @@ class WangBuzsaki(Model):
         return alpha * fpre / (alpha * fpre + beta)
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("V", "h", "n", "s")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

@@ -9,6 +9,7 @@ from functools import cached_property
 from typing import Any, Final
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -184,9 +185,11 @@ class Pfeuty(Model):
         return alpha / (alpha + 1.0 / tau_inh)
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("Vs", "Vd", "h", "n", "s")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

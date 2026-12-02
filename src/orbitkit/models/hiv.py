@@ -7,6 +7,8 @@ import logging
 from dataclasses import dataclass
 from typing import Final
 
+from typing_extensions import override
+
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
 
@@ -63,9 +65,11 @@ class CulshawRuanWebb(Model):
         return 1
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("C", "I")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

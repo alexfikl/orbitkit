@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Any, ClassVar, Final
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -56,6 +57,7 @@ class Code:
     context: Mapping[str, Any]
     """Additional context for executing the code."""
 
+    @override
     def __str__(self) -> str:
         return self.source
 

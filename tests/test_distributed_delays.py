@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np
 import numpy.linalg as la
 import pytest
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -43,9 +44,11 @@ class HomogeneousLinearModel(Model):
     h: sym.DelayKernel
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("u",)
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

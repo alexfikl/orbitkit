@@ -11,6 +11,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any, ClassVar, Final, TypeAlias
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.codegen import Assignment, Code
@@ -163,6 +164,7 @@ def fill_symbolic_parameters(
 class JiTCODECodeGenerator(NumpyCodeGenerator):
     sym_module: str = "sp"
 
+    @override
     def map_function(self, expr: sym.Function, enclosing_prec: int) -> str:
         return f"vectorized({self.sym_module}.{expr.name})"
 
@@ -240,11 +242,13 @@ class JiTCXDETarget(NumpyTarget, ABC):
 
     # {{{ base class
 
+    @override
     def _get_code_generator(self, inputs: set[str]) -> NumpyCodeGenerator:
         return JiTCODECodeGenerator(
             inputs=inputs, module=self.module, sym_module=self.sym_module
         )
 
+    @override
     def generate_code(
         self,
         inputs: sym.Variable | tuple[sym.Variable, ...],
@@ -282,6 +286,7 @@ class JiTCXDETarget(NumpyTarget, ABC):
             }),
         )
 
+    @override
     def lambdify(
         self,
         code: Code,

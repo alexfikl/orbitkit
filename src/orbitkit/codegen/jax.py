@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import Any, ClassVar
 
 import numpy as np
+from typing_extensions import override
 
 from orbitkit.codegen import Code, execute_code
 from orbitkit.codegen.numpy import NumpyTarget
@@ -25,11 +26,13 @@ class JaxTarget(NumpyTarget):
     jit: bool = True
     """If *True*, the functions returned by :meth:`lambdify` will be JITed."""
 
-    def _get_module(self) -> Any:  # ruff:ignore[no-self-use]
+    @override
+    def _get_module(self) -> Any:
         import jax.numpy as jnp
 
         return jnp
 
+    @override
     def lambdify(
         self,
         code: Code,

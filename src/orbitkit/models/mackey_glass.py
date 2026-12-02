@@ -7,6 +7,8 @@ import logging
 from dataclasses import dataclass
 from typing import Final
 
+from typing_extensions import override
+
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
 
@@ -53,9 +55,11 @@ class MackeyGlass1(Model):
         return 1
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("P",)
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:
@@ -75,6 +79,7 @@ class MackeyGlass2(MackeyGlass1):
             \frac{\beta_0 \theta^k (h \ast P)}{\theta^k + (h \ast P)^k} - \gamma P.
     """
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

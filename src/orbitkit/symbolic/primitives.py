@@ -10,6 +10,7 @@ from typing import Any, TypeAlias
 import numpy as np
 import pymbolic.primitives as prim
 from pymbolic.mapper.stringifier import StringifyMapper as StringifyMapperBase
+from typing_extensions import override
 
 from orbitkit.typing import ArrayND
 
@@ -42,7 +43,8 @@ Call = prim.Call
 class ExpressionNode(prim.ExpressionNode):
     """A base class for ``orbitkit``-specific expression nodes."""
 
-    def make_stringifier(  # ruff:ignore[no-self-use]
+    @override
+    def make_stringifier(
         self,
         originating_stringifier: StringifyMapperBase[Any] | None = None,
     ) -> StringifyMapperBase[Any]:
@@ -249,10 +251,12 @@ class ZeroDelayKernel(DelayKernel):
     """A dummy kernel that gives no delay."""
 
     @property
+    @override
     def avg(self) -> Expression:
         return 0
 
     @property
+    @override
     def mass(self) -> Expression:
         return 1
 
@@ -270,10 +274,12 @@ class DiracDelayKernel(DelayKernel):
     """Average delay of the kernel."""
 
     @property
+    @override
     def avg(self) -> Expression:
         return self.tau
 
     @property
+    @override
     def mass(self) -> Expression:
         return 1
 
@@ -296,10 +302,12 @@ class GammaDelayKernel(DelayKernel):
     """Rate parameter of the distribution."""
 
     @property
+    @override
     def avg(self) -> Expression:
         return self.p / self.alpha
 
     @property
+    @override
     def mass(self) -> Expression:
         return 1
 
@@ -344,10 +352,12 @@ class UniformDelayKernel(DelayKernel):
     """Average delay of the kernel."""
 
     @property
+    @override
     def avg(self) -> Expression:
         return self.tau
 
     @property
+    @override
     def mass(self) -> Expression:
         return 1
 
@@ -374,10 +384,12 @@ class TriangularDelayKernel(DelayKernel):
     """Average delay of the kernel."""
 
     @property
+    @override
     def avg(self) -> Expression:
         return self.tau
 
     @property
+    @override
     def mass(self) -> Expression:
         return 1
 
@@ -414,10 +426,12 @@ class TriangularDerivativeDelayKernel(DelayKernel):
     """Average delay of the kernel."""
 
     @property
+    @override
     def avg(self) -> Expression:
         return self.tau
 
     @property
+    @override
     def mass(self) -> Expression:
         return 0
 

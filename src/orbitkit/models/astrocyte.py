@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Final
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -100,9 +101,11 @@ class LiRinzel(Model):
     """Rate function for the inactivation variable :math:`h`."""
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("C", "h")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:
@@ -219,9 +222,11 @@ class DePitta(Model):
     """Rate function for the inactivation variable :math:`h`."""
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("C", "h", "I")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:
@@ -307,6 +312,7 @@ class GlutamateDePitta(DePitta):
     gamma: Callable[[sym.Expression], sym.Expression]
     """Extracellular glutamate concentration at the astrocytic plasma membrane."""
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:
@@ -486,9 +492,11 @@ class Lallouette(Model):
         return self.A.shape[0]
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("C", "h", "I")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

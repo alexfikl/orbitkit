@@ -9,6 +9,7 @@ from functools import cached_property
 from typing import Any, Final
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -74,6 +75,7 @@ class FitzHughNagumoOmelchenko(Model):
         return self.G.shape[0]
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("u", "v")
 
@@ -86,6 +88,7 @@ class FitzHughNagumoOmelchenko(Model):
             else np.sum(self.G, axis=1)
         )
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

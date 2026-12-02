@@ -10,6 +10,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.codegen import Assignment, Code
@@ -59,6 +60,7 @@ class DiracDelayReplacer(IdentityMapper):
         self.dirac_to_variable = {}
         self.name_to_inputs = {inp.name: inp for inp in inputs}
 
+    @override
     def map_call(self, expr: sym.Call) -> PymbolicExpression:
         func = expr.function
         if not isinstance(func, sym.DelayKernel):
@@ -97,6 +99,7 @@ class DiracDelayGatherer(WalkMapper):
     def __init__(self) -> None:
         self.delays: set[sym.Expression] = set()
 
+    @override
     def visit(self, expr: object) -> bool:
         if isinstance(expr, sym.DiracDelayKernel):
             self.delays.add(expr.tau)
@@ -171,12 +174,14 @@ class JiTCDDECompiledCode(JiTCXDECompiledCode):
         state["dde"] = dde
         object.__setattr__(self, "__dict__", state)
 
+    @override
     def reset(self) -> None:
         self.dde.purge_past()
         self.dde.delays = None
         self.dde.max_delay = None
         self.dde.integration_parameters_set = False
 
+    @override
     def set_initial_conditions(
         self,
         y: Array1D[np.floating[Any]],
@@ -200,6 +205,7 @@ class JiTCDDECompiledCode(JiTCXDECompiledCode):
         self.dde.delays = delays
         self.dde.max_delay = max(delays)
 
+    @override
     def set_parameters(self, **kwargs: Any) -> None:
         if not self.parameters:
             return
@@ -214,6 +220,7 @@ class JiTCDDECompiledCode(JiTCXDECompiledCode):
         self.set_delays_from_parameters(**kwargs)
         self.dde.set_parameters(tuple(control_pars))
 
+    @override
     def integrate(
         self, t: float | np.floating[Any]
     ) -> tuple[
@@ -397,6 +404,7 @@ class JiTCDDETarget(JiTCXDETarget):
     def has_jitcdde() -> bool:
         return has_jitcdde()
 
+    @override
     def generate_code(
         self,
         inputs: sym.Variable | tuple[sym.Variable, ...],
@@ -462,6 +470,7 @@ class JiTCDDETarget(JiTCXDETarget):
             }),
         )
 
+    @override
     def initialize_module(
         self,
         f: Array1D[Any],
@@ -482,7 +491,8 @@ class JiTCDDETarget(JiTCXDETarget):
             **kwargs,
         )
 
-    def compile_module(  # ruff:ignore[no-self-use]
+    @override
+    def compile_module(
         self,
         de: jitcxde,
         *,
@@ -511,7 +521,8 @@ class JiTCDDETarget(JiTCXDETarget):
         if verbose:
             log.info("Compilation time: %.3fs.", time.time() - t_start)
 
-    def reload_module(  # ruff:ignore[no-self-use]
+    @override
+    def reload_module(
         self,
         de: jitcxde,
         module_location: pathlib.Path | None = None,

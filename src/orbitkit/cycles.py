@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
+from typing_extensions import override
 
 from orbitkit.typing import Array1D, Array2D
 
@@ -45,6 +46,7 @@ class HarmonicResult(CycleResult):
         """Error metric used to determine if the signal is periodic."""
         return 1 - self.harmonic_energy / self.total_energy
 
+    @override
     def is_periodic(self, eps: float = 1.0e-3) -> bool:
         """Check if the corresponding time series is periodic based on the PSD."""
         error = self.error
@@ -243,6 +245,7 @@ class AutocorrelationCycleResult(CycleResult):
     corr: Array1D[np.floating[Any]]
     peaks: Array1D[np.integer[Any]]
 
+    @override
     def is_periodic(self, eps: float = 5.0e-1) -> bool:
         if self.peaks.size == 0:
             return False

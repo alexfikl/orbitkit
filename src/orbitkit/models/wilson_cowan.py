@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 from typing import Any, Final, Literal, TypeAlias
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -130,13 +131,16 @@ class WilsonCowan(Model):
         return self.E.n
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("E", "I")
 
     @property
+    @override
     def rattrs(self) -> set[str]:
         return {"E", "I", "kernels", "weights"}
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

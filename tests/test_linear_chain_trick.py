@@ -10,6 +10,7 @@ import pathlib
 import numpy as np
 import pymbolic.primitives as prim
 import pytest
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.symbolic.mappers import WalkMapper
@@ -80,6 +81,7 @@ class DelayFinder(WalkMapper):
         self.variables: set[prim.Call] = set()
         self.kernels: set[prim.Call] = set()
 
+    @override
     def visit(self, expr: object) -> bool:
         if not isinstance(expr, prim.Call):
             return True

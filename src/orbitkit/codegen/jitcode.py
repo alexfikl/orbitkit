@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.codegen import Code
@@ -75,9 +76,11 @@ class JiTCODECompiledCode(JiTCXDECompiledCode):
         state["ode"] = ode
         object.__setattr__(self, "__dict__", state)
 
+    @override
     def reset(self) -> None:
         pass
 
+    @override
     def set_initial_conditions(
         self,
         y: Array1D[np.floating[Any]],
@@ -85,6 +88,7 @@ class JiTCODECompiledCode(JiTCXDECompiledCode):
     ) -> None:
         self.ode.set_initial_value(y, time=t)
 
+    @override
     def set_parameters(self, **kwargs: Any) -> None:
         if len(kwargs) == 0:
             return
@@ -97,6 +101,7 @@ class JiTCODECompiledCode(JiTCXDECompiledCode):
 
         self.ode.set_parameters(tuple(control_pars))
 
+    @override
     def integrate(
         self, t: float | np.floating[Any]
     ) -> tuple[
@@ -238,6 +243,7 @@ class JiTCODETarget(JiTCXDETarget):
     def has_jitcode() -> bool:
         return has_jitcode()
 
+    @override
     def initialize_module(
         self,
         f: Array1D[Any],
@@ -257,7 +263,8 @@ class JiTCODETarget(JiTCXDETarget):
             verbose=verbose,
         )
 
-    def compile_module(  # ruff:ignore[no-self-use]
+    @override
+    def compile_module(
         self,
         de: jitcxde,
         *,
@@ -280,7 +287,8 @@ class JiTCODETarget(JiTCXDETarget):
             verbose=verbose,
         )
 
-    def reload_module(  # ruff:ignore[no-self-use]
+    @override
+    def reload_module(
         self,
         de: jitcxde,
         module_location: pathlib.Path | None = None,

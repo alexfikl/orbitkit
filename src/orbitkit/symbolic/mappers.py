@@ -17,6 +17,7 @@ from pymbolic.mapper.stringifier import PREC_NONE
 from pymbolic.mapper.stringifier import StringifyMapper as StringifyMapperBase
 from pymbolic.typing import ArithmeticExpression
 from pymbolic.typing import Expression as PymbolicExpression
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.typing import ArrayND
@@ -29,12 +30,14 @@ if TYPE_CHECKING:
 
 
 class IdentityMapper(IdentityMapperBase[[]]):
+    @override
     def rec_arith(self, expr: ArithmeticExpression) -> ArithmeticExpression:
         res = self.rec(expr)
         assert isinstance(res, np.ndarray) or prim.is_arithmetic_expression(res)
 
         return res  # ty: ignore[invalid-explicit-return]
 
+    @override
     def map_numpy_array(
         self, expr: np.ndarray[Any, np.dtype[np.generic]]
     ) -> PymbolicExpression:
@@ -167,13 +170,15 @@ class WalkMapper(WalkMapperBase[[]]):
 
 
 class StringifyMapper(StringifyMapperBase[[]]):
-    def map_variable(self, expr: sym.Variable, /, enclosing_prec: int) -> str:  # ruff:ignore[no-self-use] # ty: ignore[incompatible-method-override,lost-keyword-for-regular-parameter]
+    @override
+    def map_variable(self, expr: sym.Variable, /, enclosing_prec: int) -> str:  # ty: ignore[incompatible-method-override,lost-keyword-for-regular-parameter]
         from sympy.printing.pretty.pretty_symbology import pretty_symbol
 
         result = pretty_symbol(expr.name)
         return str(result)
 
-    def map_numpy_array(  # ruff:ignore[no-self-use] # ty: ignore[incompatible-method-override,lost-keyword-for-regular-parameter]
+    @override
+    def map_numpy_array(  # ty: ignore[incompatible-method-override,lost-keyword-for-regular-parameter]
         self, expr: np.ndarray[tuple[int, ...], np.dtype[Any]], /, enclosing_prec: int
     ) -> str:
         if expr.size >= 10:
@@ -211,6 +216,7 @@ class StringifyMapper(StringifyMapperBase[[]]):
         )
         return f"{type(expr).__name__}(·; {params})"
 
+    @override
     def map_call(self, expr: prim.Call, /, enclosing_prec: int) -> str:  # ty: ignore[incompatible-method-override,lost-keyword-for-regular-parameter]
         if isinstance(expr.function, sym.DiracDelayKernel):
             tau = self.rec(expr.function.tau, PREC_NONE)
@@ -234,6 +240,7 @@ def stringify(expr: sym.Expression | tuple[sym.Expression, ...] | ArrayND[Any]) 
 
 
 class FlattenMapper(FlattenMapperBase, IdentityMapper):
+    @override
     def map_dot_product(self, expr: sym.DotProduct, /) -> PymbolicExpression:
         left: sym.Expression = self.rec(expr.left)  # ty: ignore[invalid-assignment,invalid-argument-type]
         right: sym.Expression = self.rec(expr.right)  # ty: ignore[invalid-assignment,invalid-argument-type]
@@ -283,6 +290,7 @@ class RenameMapper(IdentityMapper):
     def __init__(self, mapping: Mapping[str, str]) -> None:
         self.mapping = mapping
 
+    @override
     def map_variable(self, expr: sym.Variable) -> sym.Expression:
         new_name = self.mapping.get(expr.name)
         if new_name is None:

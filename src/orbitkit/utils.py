@@ -14,6 +14,7 @@ from functools import cache
 from typing import TYPE_CHECKING, Any, Final, Literal, cast
 
 import numpy as np
+from typing_extensions import override
 
 from orbitkit.typing import Array1D, Array2D, ArrayND, PathLike, Scalar, T
 
@@ -217,6 +218,7 @@ class EOCRecorder:
         r = np.amax(np.array([error for _, error in self.history]))
         return float(r)
 
+    @override
     def __str__(self) -> str:
         return stringify_eoc(self)
 
@@ -607,6 +609,7 @@ class TicTocTimer:
 
         return self.t_wall
 
+    @override
     def __str__(self) -> str:
         # NOTE: this matches how MATLAB shows the time from `toc`.
         return f"Elapsed time is {self.t_wall:.5f} seconds."
@@ -690,6 +693,7 @@ class BlockTimer:
         self.t_wall = time.perf_counter() - self.t_wall_start
         self.t_proc = time.process_time() - self.t_proc_start
 
+    @override
     def __str__(self) -> str:
         import datetime
 
@@ -729,6 +733,7 @@ class TimingResult:
             std=np.std(rs, ddof=1),
         )
 
+    @override
     def __str__(self) -> str:
         return f"{self.mean:.5f}s ± {self.std:.3f}"
 

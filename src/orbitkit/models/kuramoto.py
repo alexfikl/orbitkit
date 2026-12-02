@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import Any, Final
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -69,9 +70,11 @@ class Kuramoto(Model):
         return self.K.shape[0]
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("theta",)
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:
@@ -145,9 +148,11 @@ class KuramotoAbrams(Model):
                 )
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return tuple(f"theta{i}" for i in range(self.K.shape[0]))
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

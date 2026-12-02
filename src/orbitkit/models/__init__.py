@@ -9,6 +9,7 @@ from dataclasses import dataclass, fields, is_dataclass, replace
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.typing import DataclassInstanceT
@@ -157,6 +158,7 @@ class Model(ABC):
 
         return (t, *args), flatten(model.evaluate(t, *args))
 
+    @override
     def __str__(self) -> str:
         n = getattr(self, "n", None)
         if n is None:
@@ -194,13 +196,16 @@ class ExtendedLinearChainTrickModel(Model):
         return n
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return (*self.inner.variables, *self.equations)
 
     @property
+    @override
     def rattrs(self) -> set[str]:
         return {*self.inner.rattrs, "inner", "exprs", "equations"}
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

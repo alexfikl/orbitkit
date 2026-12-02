@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import Any, Final
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.models import Model
@@ -98,9 +99,11 @@ class WangRinzel(Model):
         return self.A.shape[0]
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("V", "h")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:
@@ -163,9 +166,11 @@ class WangRinzelExt(WangRinzel):
     """Parameters for the extended Wang-Rinzel model."""
 
     @property
+    @override
     def variables(self) -> tuple[str, ...]:
         return ("V", "h", "s")
 
+    @override
     def evaluate(
         self, t: sym.Expression, *args: sym.MatrixSymbol
     ) -> tuple[sym.Expression, ...]:

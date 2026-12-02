@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, overload
 
 import numpy as np
+from typing_extensions import override
 
 import orbitkit.symbolic.primitives as sym
 from orbitkit.symbolic.mappers import IdentityMapper
@@ -80,6 +81,7 @@ class DiracDelayDistributor(IdentityMapper):
         self.time = time
         self.inputs = set(inputs) if inputs is not None else inputs
 
+    @override
     def map_call(self, expr: sym.Call) -> Expression:
         # NOTE: do not allow other kernels in the expression
         # FIXME: this should be perfectly fine, but needs more work in
@@ -90,6 +92,7 @@ class DiracDelayDistributor(IdentityMapper):
 
         return super().map_call(expr)
 
+    @override
     def map_variable(self, expr: sym.Variable) -> Expression:
         # NOTE: we handle the following cases:
         # 1. If we hit the "time" variable, just set it to `t - tau`.
@@ -152,6 +155,7 @@ class DelayKernelReplacer(IdentityMapper):
         self.var_to_eqs = {}
         self.unique_name_generator = UniqueNameGenerator(forced_prefix="_ok_dde_chain_")
 
+    @override
     def map_call(self, expr: sym.Call) -> Expression:
         func = expr.function
 
