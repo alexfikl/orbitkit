@@ -84,13 +84,13 @@ def _check_usetex(*, s: bool) -> bool:
 
         import shutil
 
-        if not shutil.which("tex"):
+        if shutil.which("tex") is None:
             return False
 
-        if not shutil.which("dvipng"):
+        if shutil.which("dvipng") is None:
             return False
 
-        if not shutil.which("gs"):  # ruff:ignore[needless-bool]
+        if shutil.which("gs") is None:  # ruff:ignore[needless-bool]
             return False
 
         return True

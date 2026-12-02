@@ -37,7 +37,7 @@ BOOLEAN_STATES: Final = {
 
 def get_environ_boolean(name: str) -> bool:
     value = os.environ.get(name)
-    return BOOLEAN_STATES.get(value.lower(), False) if value else False
+    return BOOLEAN_STATES.get(value.lower(), False) if value else False  # ty: ignore[truthiness-test-of-none-union]
 
 
 def on_ci() -> bool:
@@ -439,7 +439,7 @@ def visualize_eoc(
                 "k--",
             )
 
-            if olabel:
+            if isinstance(olabel, str):
                 line.set_label(olabel)
 
             ax.tick_params(axis="x", which="both", rotation=45)
@@ -455,7 +455,7 @@ def visualize_eoc(
         if ylabel:
             ax.set_ylabel(ylabel)
 
-        if enable_legend and (len(eocs) > 1 or (line and olabel)):
+        if enable_legend and (len(eocs) > 1 or (line and isinstance(olabel, str))):
             ax.legend()
 
 
