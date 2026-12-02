@@ -39,6 +39,7 @@ dependencies = [
     "numpy>=2.1",
     "rich>=10",
     "scipy>=1.14",
+    "typing-extensions>=4.1",
 ]
 optional-dependencies.backends = [ "jax>=0.6", "jitcdde>=1.8.3", "jitcode>=1.7.3" ]
 optional-dependencies.clustering = [ "leidenalg>=0.10" ]
@@ -59,7 +60,7 @@ urls.Repository = "https://github.com/alexfikl/orbitkit"
 dev = [ "pyproject-fmt", "reuse", "typos", "uv" ]
 test = [ "pytest", "pytest-github-actions-annotate-failures", "ruff", "scipy-stubs", "ty" ]
 test-extras = [ "bctpy", "networkx" ]
-visualization = [ "matplotlib", "scienceplots" ]
+visualization = [ "matplotlib>=3.10", "scienceplots" ]
 
 [tool.hatch]
 build.targets.sdist.exclude = [ ".venv*", "tags" ]
@@ -126,6 +127,12 @@ default.extend-words.inh = "inh"
 default.extend-words.ND = "ND"
 
 [tool.ty]
+rules.blanket-ignore-comment = "warn"
+rules.disjoint-cast = "warn"
+rules.dynamic-function-decorator-return = "error"
+rules.missing-override-decorator = "error"
+rules.missing-type-argument = "error"
+rules.truthiness-test-of-none-union = "error"
 rules.undefined-reveal = "ignore"
 rules.unused-ignore-comment = "ignore"
 
