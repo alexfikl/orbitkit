@@ -957,9 +957,9 @@ def rastergram(
 
     # {{{ estimate linewidths and linelengths
 
-    if markerwidth is None and markerwidth is not None:
-        fig = ax.get_figure()
-        figwidth, figheight = fig.get_size_inches()
+    fig = ax.get_figure()
+    if markerwidth is None and fig is not None:
+        figwidth, figheight = fig.bbox.width / fig.dpi, fig.bbox.height / fig.dpi
         _, _, wfrac, _ = ax.get_position().bounds
 
         xmin, xmax = t[0], t[-1]

@@ -67,7 +67,7 @@ class NumpyCodeGenerator(StringifyMapper[[]]):
         raise NotImplementedError(f"{type(self)} cannot handle {type(expr)}: {expr}")
 
     @override
-    def map_variable(self, expr: sym.Variable, /, enclosing_prec: int) -> str:  # ty: ignore[incompatible-method-override,lost-keyword-for-regular-parameter]
+    def map_variable(self, expr: sym.Variable, /, enclosing_prec: int) -> str:  # ty: ignore[lost-keyword-for-regular-parameter]
         if expr.name not in self.inputs and expr.name not in CODEGEN_IGNORE_PARAMS:
             self.parameters.add(expr.name)
 
@@ -77,7 +77,7 @@ class NumpyCodeGenerator(StringifyMapper[[]]):
         return f"{self.module}.{expr.name}"
 
     @override
-    def map_numpy_array(self, expr: ArrayND[Any], /, enclosing_prec: int) -> str:  # ty: ignore[incompatible-method-override,lost-keyword-for-regular-parameter]
+    def map_numpy_array(self, expr: ArrayND[Any], /, enclosing_prec: int) -> str:  # ty: ignore[lost-keyword-for-regular-parameter]
         if expr.dtype.char == "O":
             for name, ary in self.object_array_arguments.items():
                 if ary is expr:
@@ -109,7 +109,7 @@ class NumpyCodeGenerator(StringifyMapper[[]]):
         return f"{self.module}.dot({left}, {right})"
 
     @override
-    def map_call(self, expr: sym.Call, /, enclosing_prec: int) -> str:  # ty: ignore[incompatible-method-override,lost-keyword-for-regular-parameter]
+    def map_call(self, expr: sym.Call, /, enclosing_prec: int) -> str:  # ty: ignore[lost-keyword-for-regular-parameter]
         # NOTE: just unwrap the ZeroDelayKernel
         func = expr.function
         if isinstance(func, sym.ZeroDelayKernel):
