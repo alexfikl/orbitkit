@@ -148,7 +148,7 @@ pillow==13.0.0 ; python_full_version >= '3.11'
     # via matplotlib
 platformdirs==4.12.4 ; python_full_version < '3.11'
     # via pytools
-platformdirs==4.14.9 ; python_full_version >= '3.11'
+platformdirs==4.14.10 ; python_full_version >= '3.11'
     # via pytools
 pluggy==1.7.0
     # via pytest
@@ -164,7 +164,7 @@ pytest==9.2.0
     # via
     #   orbitkit (pyproject.toml:test)
     #   pytest-github-actions-annotate-failures
-pytest-github-actions-annotate-failures==0.4.2
+pytest-github-actions-annotate-failures==0.4.3
     # via orbitkit (pyproject.toml:test)
 python-dateutil==3.0.0 ; python_full_version < '3.11'
     # via matplotlib
@@ -176,7 +176,7 @@ pytools==2026.1.1
     #   pymbolic
 rich==15.0.0
     # via orbitkit (pyproject.toml)
-ruff==0.17.6
+ruff==0.17.7
     # via orbitkit (pyproject.toml:test)
 scienceplots==2.2.2
     # via orbitkit (pyproject.toml:visualization)
@@ -225,11 +225,11 @@ symengine==0.15.0 ; python_full_version >= '3.11'
     #   jitcxde-common
 sympy==1.14.0
     # via orbitkit (pyproject.toml)
-texttable==1.7.4
+texttable==1.7.5
     # via igraph
 tomli==2.5.0 ; python_full_version < '3.11'
     # via pytest
-ty==1.0.0
+ty==1.4.0
     # via orbitkit (pyproject.toml:test)
 typing-extensions==4.16.0
     # via
