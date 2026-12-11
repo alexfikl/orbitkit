@@ -296,7 +296,7 @@ def test_generate_adjacency_lattice_nd(dims: tuple[int, ...]) -> None:
 
 @pytest.mark.parametrize(("n", "p"), [(100, 0.25), (500, 0.05), (300, 0.95)])
 @pytest.mark.parametrize("symmetric", [True, False])
-def test_generate_erdos_renyi_probability(n: int, p: float, symmetric: bool) -> None:  # ruff:ignore[boolean-type-hint-positional-argument]
+def test_generate_erdos_renyi_probability(n: int, p: float, symmetric: bool) -> None:  # ruff:ignore[boolean-annotated-positional-parameter]
     """Check that the generated matrix has the desired probability distribution."""
     from orbitkit.adjacency import generate_adjacency_erdos_renyi
 
@@ -324,7 +324,7 @@ def test_generate_erdos_renyi_probability(n: int, p: float, symmetric: bool) -> 
 
 @pytest.mark.parametrize(("n", "k"), [(100, 25), (500, 10), (300, 200)])
 @pytest.mark.parametrize("symmetric", [True, False])
-def test_generate_erdos_renyi_degree(n: int, k: int, symmetric: bool) -> None:  # ruff:ignore[boolean-type-hint-positional-argument]
+def test_generate_erdos_renyi_degree(n: int, k: int, symmetric: bool) -> None:  # ruff:ignore[boolean-annotated-positional-parameter]
     """Check that the generated matrix has the desired node degree."""
     from orbitkit.adjacency import generate_adjacency_erdos_renyi
 
@@ -490,7 +490,7 @@ def test_generate_adjacency_barabasi_albert_edge_cases() -> None:
 
 @pytest.mark.parametrize("n", [128, 256, 512])
 @pytest.mark.parametrize("symmetric", [True, False])
-def test_generate_adjacency_distance_decay(n: int, symmetric: bool) -> None:  # ruff:ignore[boolean-type-hint-positional-argument]
+def test_generate_adjacency_distance_decay(n: int, symmetric: bool) -> None:  # ruff:ignore[boolean-annotated-positional-parameter]
     from orbitkit.adjacency import generate_adjacency_distance_decay
 
     dtype = np.dtype(np.uint8)
@@ -739,7 +739,7 @@ ADJACENCY_SYMMETRIC = frozenset({
 
 
 @pytest.mark.parametrize("normalize", [True, False])
-def test_make_graph_laplacian_undirected(normalize: bool) -> None:  # ruff:ignore[boolean-type-hint-positional-argument]
+def test_make_graph_laplacian_undirected(normalize: bool) -> None:  # ruff:ignore[boolean-annotated-positional-parameter]
     from orbitkit.adjacency import (
         make_adjacency_matrix_from_name,
         make_graph_laplacian_undirected,
@@ -779,7 +779,7 @@ def test_make_graph_laplacian_undirected(normalize: bool) -> None:  # ruff:ignor
 
 @pytest.mark.parametrize("out", [True, False])
 @pytest.mark.parametrize("normalize", [True, False])
-def test_make_graph_laplacian_directed(out: bool, normalize: bool) -> None:  # ruff:ignore[boolean-type-hint-positional-argument]
+def test_make_graph_laplacian_directed(out: bool, normalize: bool) -> None:  # ruff:ignore[boolean-annotated-positional-parameter]
     from orbitkit.adjacency import (
         ADJACENCY_TYPES,
         make_adjacency_matrix_from_name,
@@ -796,13 +796,13 @@ def test_make_graph_laplacian_directed(out: bool, normalize: bool) -> None:  # r
         x = np.ones(L.shape[1])
 
         if normalize:
-            if out:  # ruff:ignore[if-else-block-instead-of-if-exp]
+            if out:  # ruff:ignore[if-else-assignment-to-same-variable]
                 error = np.linalg.norm(L @ x)
             else:
                 # NOTE: not sure what the right eigenvector would be?
                 error = np.linalg.norm(x @ L)
         else:  # ruff:ignore[collapsible-else-if]
-            if out:  # ruff:ignore[if-else-block-instead-of-if-exp]
+            if out:  # ruff:ignore[if-else-assignment-to-same-variable]
                 error = np.linalg.norm(L @ x)
             else:
                 error = np.linalg.norm(x @ L)

@@ -152,7 +152,7 @@ class NumpyTarget(Target):
     this code generator.
     """
 
-    def _get_module(self) -> Any:  # ruff:ignore[no-self-use]
+    def _get_module(self) -> Any:  # ruff:ignore[unused-self]
         return np
 
     def _get_code_generator(self, inputs: set[str]) -> NumpyCodeGenerator:

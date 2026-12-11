@@ -184,7 +184,7 @@ with figure(dirname / f"pfeuty_{figname.lower()}_average", overwrite=True) as fi
     ax.axhline(model.param.V_inh, color="k", ls=":")
 
     ax.set_xlabel("$t$ (ms)")
-    ax.set_ylabel(r"$\bar{V}$ (mV)")  # ruff:ignore[missing-f-string-syntax]
+    ax.set_ylabel(r"$\bar{V}$ (mV)")  # ruff:ignore[possibly-missing-f-string-prefix]
     ax.set_xlim(tmin_for_plot, tspan[1])
     ax.set_ylim(ylim)
 

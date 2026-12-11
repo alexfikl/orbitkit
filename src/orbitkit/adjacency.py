@@ -1210,7 +1210,7 @@ def generate_adjacency_astrocyte_lattice(
             weights = degrees[:i] * np.exp(-dists / rc)
 
             total = np.sum(weights)
-            if total < eps:  # ruff:ignore[if-else-block-instead-of-if-exp]
+            if total < eps:  # ruff:ignore[if-else-assignment-to-same-variable]
                 probability = np.ones(i) / i
             else:
                 probability = weights / total

@@ -54,7 +54,7 @@ log.info("\n%s", integrator.f)
 
 # {{{ evolve
 
-if figname.startswith("Figure9"):  # ruff:ignore[if-else-block-instead-of-if-exp]
+if figname.startswith("Figure9"):  # ruff:ignore[if-else-assignment-to-same-variable]
     tspan = (0.0, 45.0)
 else:
     tspan = (0.0, 15.0)
